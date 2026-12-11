@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-165548-B0CE-LagneauOddLucasSquareFibonacciDivisorsConjectureTwo",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each nonnegative integer $m$, define\n$$a(m)=\\left|\\left\\{d\\in\\mathbb{Z}_{>0}: d\\mid (L_m^2+1),\\ \\exists k\\in\\mathbb{Z}_{\\ge 0},\\ d=F_k\\right\\}\\right|.$$\n\nProve that for every nonnegative integer $n$,\n$$a(6n+1)=a(6n+5)=2.$$",
+          "title": "Lagneau’s second conjecture on Fibonacci divisors of Lucas squares plus one",
+          "value": "Determines the exact number of distinct Fibonacci divisors of a Lucas number squared plus one when its index is odd and is not divisible by three."
+        },
+        "zh": {
+          "statement": "对每个非负整数 $m$，定义\n$$a(m)=\\left|\\left\\{d\\in\\mathbb{Z}_{>0}: d\\mid (L_m^2+1),\\ \\exists k\\in\\mathbb{Z}_{\\ge 0},\\ d=F_k\\right\\}\\right|.$$\n\n证明对每个非负整数 $n$，都有\n$$a(6n+1)=a(6n+5)=2.$$",
+          "title": "Lagneau 关于卢卡斯数平方加一的斐波那契约数的第二条猜想",
+          "value": "确定下标为不能被三整除的奇数时，卢卡斯数平方加一的不同斐波那契约数的个数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Michel Lagneau"
+        ],
+        "locator": "OEIS A339669, Comments, Conjecture Two, with the counting convention in Example.",
+        "path": "README.md",
+        "prior_credit": "Michel Lagneau proposed Conjecture Two in the OEIS entry and reported a finite computational verification there. The Trureturing dossier records a proof via the classification of Fibonacci divisors at odd Lucas indices.",
+        "revision": "2d9493acd93d3654c6f0210179d8fb3e578f4ffd",
+        "sha256": "ac76aa8ce088dae558d3f5236ce24e8ca14d5be1470b70e3ca3ae6ea84236a7c"
+      },
+      "state": "preparing",
+      "target_digest": "6bc3ba989ad3d167a41e2e3b562a9696f6117c940a2f8d57f4da8bf0539a5dde"
+    }
+  }
 }
