@@ -24,6 +24,30 @@
           "value": "确定下标为不能被三整除的奇数时，卢卡斯数平方加一的不同斐波那契约数的个数。"
         }
       },
+      "review": {
+        "boundary_cases": "The zero parameter gives Lucas indices one and five. Zero as a Fibonacci value is excluded by positivity, and the repeated value one contributes once.",
+        "correspondence": {
+          "conclusion": "Each of the two counts equals two for every natural parameter. The conjunction expresses both equalities in the direction asked by the source.",
+          "correspondence": "The first component of the natural recursive pair gives the Lucas values. Set cardinality counts positive divisors that are in the image of the natural Fibonacci sequence.",
+          "definitions": "The source title specifies Fibonacci divisors of the Lucas square plus one. The Crossrefs fix the two standard recurrences and the Example counts distinct positive values.",
+          "hypotheses": "The source sequence starts at zero. The two recurrences use nonnegative indices, and the count requires a positive divisor occurring at a nonnegative Fibonacci index.",
+          "reviewer": "site-review-6qrITby5wUI-WnVdS-NB5T4xBYrTlC4pT_YMm2CSKFM",
+          "scope": "The original author combined the two progressions as his second conjecture. His first conjecture is a separate numbered question about indices congruent to three modulo six.",
+          "source_statement": "Michel Lagneau’s second conjecture in the OEIS Comments asks for a count of two at both indices obtained by adding one or five to six times a nonnegative integer."
+        },
+        "dependencies": "The Lean target uses Mathlib for Nat.fib and set cardinality, and a local recursive pair for the Lucas sequence. The cited written classification proves both equalities.",
+        "domains": "Sequence indices and the conjecture parameter use the natural numbers. The positive integer divisors in the manuscript are exactly the positive natural values used by Lean.",
+        "evidence": {
+          "audit_sha256": "70bd4a56829a003021031c81ff8849542b58cc4adaa49395cbde798b17b06713",
+          "owner_pull_request": 1,
+          "proposal_sha256": "1c1d53aefe47626bcd358d4eee644b65ebbbac0111b8083f0d04cb4b2bc2b4a0"
+        },
+        "nonvacuity": "Both progressions contain defined Lucas indices, and every counted set contains one and is bounded by its positive Lucas square plus one.",
+        "preparer": "site-publication-2d9493acd93d3654c6f0210179d8fb3e578f4ffd",
+        "reviewer": "site-review-6qrITby5wUI-WnVdS-NB5T4xBYrTlC4pT_YMm2CSKFM",
+        "source_sha256": "ac76aa8ce088dae558d3f5236ce24e8ca14d5be1470b70e3ca3ae6ea84236a7c",
+        "target_digest": "6bc3ba989ad3d167a41e2e3b562a9696f6117c940a2f8d57f4da8bf0539a5dde"
+      },
       "source": {
         "authors": [
           "Michel Lagneau"
@@ -34,7 +58,7 @@
         "revision": "2d9493acd93d3654c6f0210179d8fb3e578f4ffd",
         "sha256": "ac76aa8ce088dae558d3f5236ce24e8ca14d5be1470b70e3ca3ae6ea84236a7c"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "6bc3ba989ad3d167a41e2e3b562a9696f6117c940a2f8d57f4da8bf0539a5dde"
     }
   }
