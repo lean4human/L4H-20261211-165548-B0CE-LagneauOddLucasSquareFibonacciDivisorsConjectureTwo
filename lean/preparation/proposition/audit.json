@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The zero index is included in the sequence. Its value zero fails positivity, while indices one and two give the same positive member value.",
+      "clause": "fibonacci-sequence",
+      "conclusion": "The divisor is a Fibonacci number exactly when it equals Nat.fib at a natural index. Reversing the operands of equality preserves that condition.",
+      "definitions": "Mathlib Nat.fib gives zero and one at its first two indices and adds the two preceding values at each subsequent index, agreeing with the frozen recurrence.",
+      "dependencies": "The exact frozen target imports Mathlib for Nat.fib and natural number arithmetic. The standard Fibonacci recurrence is built into that sequence.",
+      "hypotheses": "The sequence is fixed by its initial values and recurrence for nonnegative indices. The divisor predicate additionally requires the candidate value to be positive.",
+      "nonvacuity": "The Fibonacci sequence is specified from its first index, and the value one occurs in it and divides each Lucas square plus one.",
+      "quantifiers": "The recurrence determines all natural-index Fibonacci values. The membership predicate ranges existentially over the whole natural index domain.",
+      "scope_and_credit": "The OEIS entry cross-references the standard Fibonacci sequence. These base values and recurrence fix the sequence used in Lagneau’s conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first components at indices zero and one are respectively two and one. This orientation includes the first residue-class case.",
+      "clause": "lucas-sequence",
+      "conclusion": "At each index the first component is the Lucas number at that index, and it is the component squared in the count definition.",
+      "definitions": "The initial pair holds the zeroth and first Lucas values. The update shifts its second component into first position and sums the two for the new second component.",
+      "dependencies": "The target uses natural recursion and pair components to implement the source recurrence. The divisor test reads the first component at its argument.",
+      "hypotheses": "The frozen initial values and recurrence fix the Lucas sequence at all nonnegative indices, exactly as in the original cross-reference.",
+      "nonvacuity": "The initial pair and the recursive update produce a value at every natural index, including the index zero used in the source sequence.",
+      "quantifiers": "The natural recursion advances from index zero and defines consecutive Lucas values at every natural index used by the divisor count.",
+      "scope_and_credit": "The OEIS entry cross-references the Lucas sequence starting with two and one. The local pair represents that same sequence in the formal target.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The argument zero is allowed by the source offset. At every argument the Lucas square plus one is positive, and the divisor domain starts at one.",
+      "clause": "positive-fibonacci-divisor-count",
+      "conclusion": "The formal count measures exactly the set specified by the manuscript and represents the sequence named in the original OEIS entry.",
+      "definitions": "The set contains positive natural values dividing the Lucas square plus one and occurring in the Fibonacci sequence. Its cardinality is the displayed count.",
+      "dependencies": "The count uses the local Lucas pair, Mathlib Nat.fib, natural divisibility, and Set.ncard for the cardinality of the finite set of values.",
+      "hypotheses": "Each member must be positive, divide the displayed integer, and equal a Fibonacci value. All three conditions are conjoined in the frozen Lean set.",
+      "nonvacuity": "The value one qualifies, and all positive divisors are bounded by the Lucas square plus one, so this is an inhabited finite set.",
+      "quantifiers": "The count takes every natural number as its index. Divisors range over natural values and a Fibonacci index is existentially quantified inside membership.",
+      "scope_and_credit": "This is the counting function of Michel Lagneau’s entry. Its example lists the five qualifying values individually and fixes the counting convention.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The value one is counted once, as in the source example at Lucas index eight. The zeroth Fibonacci value fails the positive-divisor condition.",
+      "clause": "distinct-divisor-values",
+      "conclusion": "The common Fibonacci value at indices one and two is counted once because both witnesses establish membership of the same divisor value.",
+      "definitions": "Set.ncard counts members of a set of natural numbers. Multiple witnesses to membership of the same natural value yield one member.",
+      "dependencies": "The use of a set of divisor values and an existential Fibonacci index realizes the counting convention in the OEIS example.",
+      "hypotheses": "A divisor value must be positive and occur at some natural Fibonacci index in addition to dividing the Lucas square plus one.",
+      "nonvacuity": "The value one always satisfies the divisor and Fibonacci conditions. The original example also records four further qualifying values at index eight.",
+      "quantifiers": "Membership quantifies existentially over Fibonacci indices while the cardinality ranges over eligible divisor values for each Lucas index.",
+      "scope_and_credit": "Lagneau’s example lists one among five distinct Fibonacci divisors of the Lucas square plus one at index eight and supplies the convention.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The natural parameter zero gives indices one and five. Both are included, and the fixed dossier records these two cases explicitly.",
+      "clause": "both-equalities-for-every-parameter",
+      "conclusion": "The chained equality requires each count to be two. The Lean conjunction states both equalities in the positive direction.",
+      "definitions": "Both occurrences of count use the same positive Fibonacci divisor set. Their arguments select the residue classes one and five modulo six.",
+      "dependencies": "The conjuncts use the same local count and natural arithmetic. Trureturing’s written classification supplies a proof for both residue classes.",
+      "hypotheses": "The natural domain supplies nonnegativity. Each progression generates positive odd indices that are not divisible by three.",
+      "nonvacuity": "The universal parameter has the instance zero and all later natural numbers. Both progressions start at defined sequence indices.",
+      "quantifiers": "The single universal natural parameter governs both equalities and includes zero, matching the two progressions in the original conjecture.",
+      "scope_and_credit": "Both equalities together are Michel Lagneau’s second numbered conjecture. His first numbered conjecture independently addresses indices congruent to three.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "1c1d53aefe47626bcd358d4eee644b65ebbbac0111b8083f0d04cb4b2bc2b4a0",
+  "repository": "lean4human/L4H-20261211-165548-B0CE-LagneauOddLucasSquareFibonacciDivisorsConjectureTwo",
+  "reviewer_operation": "site-review-6qrITby5wUI-WnVdS-NB5T4xBYrTlC4pT_YMm2CSKFM",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The OEIS name supplies the divisor count, the zero offset supplies the index convention, the Crossrefs record both recurrences and the Example lists distinct positive values. The second numbered conjecture asserts two equalities for the same nonnegative parameter. The frozen manuscript and target give the corresponding sequences, positive value set, cardinality, parameter domain and both equalities. The first numbered conjecture concerns a separate progression. The original entry describes a finite check as evidence for its universally stated conjectures.",
+  "source_digest": "ac76aa8ce088dae558d3f5236ce24e8ca14d5be1470b70e3ca3ae6ea84236a7c",
+  "target_id": "proposition"
+}

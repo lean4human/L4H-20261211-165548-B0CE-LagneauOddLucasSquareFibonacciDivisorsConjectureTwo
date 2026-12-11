@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "The Fibonacci sequence has initial values $F_0=0$, $F_1=1$ and recurrence $F_{j+2}=F_{j+1}+F_j$.",
+      "id": "fibonacci-sequence",
+      "lean_fragment": "∃ k : ℕ, Nat.fib k = d",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The Lucas sequence has initial values $L_0=2$, $L_1=1$ and recurrence $L_{j+2}=L_{j+1}+L_j$. The recurrences hold for every nonnegative integer $j$.",
+      "id": "lucas-sequence",
+      "lean_fragment": "let lucasPair : ℕ → ℕ × ℕ :=\n    Nat.rec (motive := fun _ => ℕ × ℕ) (2, 1)\n      (fun _ pair => (pair.2, pair.1 + pair.2))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each nonnegative integer $m$, define\n$$a(m)=\\left|\\left\\{d\\in\\mathbb{Z}_{>0}: d\\mid (L_m^2+1),\\ \\exists k\\in\\mathbb{Z}_{\\ge 0},\\ d=F_k\\right\\}\\right|.$$",
+      "id": "positive-fibonacci-divisor-count",
+      "lean_fragment": "let count : ℕ → ℕ := fun m =>\n    Set.ncard {d : ℕ | 0 < d ∧ d ∣ ((lucasPair m).1 ^ 2 + 1) ∧\n      ∃ k : ℕ, Nat.fib k = d}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Count distinct positive divisor values. In particular, the repeated Fibonacci value $F_1=F_2=1$ contributes only once.",
+      "id": "distinct-divisor-values",
+      "lean_fragment": "Set.ncard {d : ℕ | 0 < d ∧ d ∣ ((lucasPair m).1 ^ 2 + 1) ∧\n      ∃ k : ℕ, Nat.fib k = d}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that for every nonnegative integer $n$,\n$$a(6n+1)=a(6n+5)=2.$$",
+      "id": "both-equalities-for-every-parameter",
+      "lean_fragment": "∀ n : ℕ, count (6 * n + 1) = 2 ∧ count (6 * n + 5) = 2",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-2d9493acd93d3654c6f0210179d8fb3e578f4ffd",
+  "reading": {
+    "en": {
+      "contribution": "This target asserts that there are exactly two distinct positive Fibonacci divisor values at every odd Lucas index that is not divisible by three. It includes the two residue classes in the second conjecture.",
+      "credit": "Michel Lagneau proposed the two conjectures in the On-Line Encyclopedia of Integer Sequences and reported finite checks. Trureturing later recorded a proof by classifying the divisor sets at all odd Lucas indices.",
+      "motivation": "The counts of Fibonacci divisors of Lucas squares plus one follow a pattern at odd indices. Lagneau used finite computations to identify the pattern and formulate two conjectures.",
+      "statement": "For each nonnegative integer $m$, define\n$$a(m)=\\left|\\left\\{d\\in\\mathbb{Z}_{>0}: d\\mid (L_m^2+1),\\ \\exists k\\in\\mathbb{Z}_{\\ge 0},\\ d=F_k\\right\\}\\right|.$$\n\nProve that for every nonnegative integer $n$,\n$$a(6n+1)=a(6n+5)=2.$$",
+      "title": "Lagneau’s second conjecture on Fibonacci divisors of Lucas squares plus one"
+    },
+    "zh": {
+      "contribution": "本命题断言，对每个不能被三整除的奇数下标，卢卡斯数平方加一恰有两个互不相同的正斐波那契约数值，覆盖第二条猜想给出的两个余数类。",
+      "credit": "米歇尔·拉尼奥在《整数数列在线百科全书》中提出两条猜想并报告有限检验。Trureturing 后来记录了对所有奇数下标的约数集合分类证明。",
+      "motivation": "卢卡斯数平方加一的斐波那契约数个数在奇数下标处呈现规律。米歇尔·拉尼奥根据有限计算提出了两条猜想。",
+      "statement": "对每个非负整数 $m$，定义\n$$a(m)=\\left|\\left\\{d\\in\\mathbb{Z}_{>0}: d\\mid (L_m^2+1),\\ \\exists k\\in\\mathbb{Z}_{\\ge 0},\\ d=F_k\\right\\}\\right|.$$\n\n证明对每个非负整数 $n$，都有\n$$a(6n+1)=a(6n+5)=2.$$",
+      "title": "Lagneau 关于卢卡斯数平方加一的斐波那契约数的第二条猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-165548-B0CE-LagneauOddLucasSquareFibonacciDivisorsConjectureTwo",
+  "review_scope": {
+    "boundary_cases": "The zero parameter gives Lucas indices one and five. Zero as a Fibonacci value is excluded by positivity, and the repeated value one contributes once.",
+    "correspondence": {
+      "conclusion": "Each of the two counts equals two for every natural parameter. The conjunction expresses both equalities in the direction asked by the source.",
+      "correspondence": "The first component of the natural recursive pair gives the Lucas values. Set cardinality counts positive divisors that are in the image of the natural Fibonacci sequence.",
+      "definitions": "The source title specifies Fibonacci divisors of the Lucas square plus one. The Crossrefs fix the two standard recurrences and the Example counts distinct positive values.",
+      "hypotheses": "The source sequence starts at zero. The two recurrences use nonnegative indices, and the count requires a positive divisor occurring at a nonnegative Fibonacci index.",
+      "reviewer": "site-review-6qrITby5wUI-WnVdS-NB5T4xBYrTlC4pT_YMm2CSKFM",
+      "scope": "The original author combined the two progressions as his second conjecture. His first conjecture is a separate numbered question about indices congruent to three modulo six.",
+      "source_statement": "Michel Lagneau’s second conjecture in the OEIS Comments asks for a count of two at both indices obtained by adding one or five to six times a nonnegative integer."
+    },
+    "dependencies": "The Lean target uses Mathlib for Nat.fib and set cardinality, and a local recursive pair for the Lucas sequence. The cited written classification proves both equalities.",
+    "domains": "Sequence indices and the conjecture parameter use the natural numbers. The positive integer divisors in the manuscript are exactly the positive natural values used by Lean.",
+    "nonvacuity": "Both progressions contain defined Lucas indices, and every counted set contains one and is bounded by its positive Lucas square plus one.",
+    "preparer": "site-publication-2d9493acd93d3654c6f0210179d8fb3e578f4ffd",
+    "reviewer": "site-review-6qrITby5wUI-WnVdS-NB5T4xBYrTlC4pT_YMm2CSKFM",
+    "source_sha256": "ac76aa8ce088dae558d3f5236ce24e8ca14d5be1470b70e3ca3ae6ea84236a7c",
+    "target_digest": "6bc3ba989ad3d167a41e2e3b562a9696f6117c940a2f8d57f4da8bf0539a5dde"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Michel Lagneau"
+    ],
+    "locator": "OEIS A339669, Comments, Conjecture Two, with the counting convention in Example.",
+    "path": "README.md",
+    "prior_credit": "Michel Lagneau proposed Conjecture Two in the OEIS entry and reported a finite computational verification there. The Trureturing dossier records a proof via the classification of Fibonacci divisors at odd Lucas indices.",
+    "revision": "2d9493acd93d3654c6f0210179d8fb3e578f4ffd",
+    "sha256": "ac76aa8ce088dae558d3f5236ce24e8ca14d5be1470b70e3ca3ae6ea84236a7c"
+  },
+  "source_digest": "ac76aa8ce088dae558d3f5236ce24e8ca14d5be1470b70e3ca3ae6ea84236a7c",
+  "sources": {
+    "README.md": {
+      "sha256": "ac76aa8ce088dae558d3f5236ce24e8ca14d5be1470b70e3ca3ae6ea84236a7c"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  let lucasPair : ℕ → ℕ × ℕ :=\n    Nat.rec (motive := fun _ => ℕ × ℕ) (2, 1)\n      (fun _ pair => (pair.2, pair.1 + pair.2))\n  let count : ℕ → ℕ := fun m =>\n    Set.ncard {d : ℕ | 0 < d ∧ d ∣ ((lucasPair m).1 ^ 2 + 1) ∧\n      ∃ k : ℕ, Nat.fib k = d}\n  ∀ n : ℕ, count (6 * n + 1) = 2 ∧ count (6 * n + 5) = 2\n",
+    "state": "preparing",
+    "target_digest": "6bc3ba989ad3d167a41e2e3b562a9696f6117c940a2f8d57f4da8bf0539a5dde"
+  },
+  "target_id": "proposition"
+}
